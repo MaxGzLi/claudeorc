@@ -1,0 +1,68 @@
+{
+  "skill_name": "swarm-plan",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Plan the implementation for adding user authentication to our Express.js app. Spec file: evals/files/auth-spec.md",
+      "expected_output": "An implementation plan at docs/plans/YYYY-MM-DD-auth.md that breaks JWT authentication into concrete tasks with file paths targeting the existing Express/Prisma codebase, dependency ordering, and acceptance criteria per task.",
+      "files": [
+        "evals/files/auth-spec.md"
+      ],
+      "expectations": [
+        "Dispatches exactly 3 agents (Research, Codebase, Docs) in a single message, not sequentially",
+        "All 3 agent calls use subagent_type Explore",
+        "Plan file is created at docs/plans/ with YYYY-MM-DD prefix and auth-related topic slug",
+        "Plan contains at least 3 distinct tasks (e.g., User model, auth routes, middleware)",
+        "Each task lists exact file paths with Modify or Create labels (e.g., src/routes/auth.ts, prisma/schema.prisma)",
+        "Each task has a Depends on field referencing another task or none",
+        "Plan includes an Execution Order section that marks which tasks can run in parallel",
+        "Tasks that share no files are explicitly marked as parallelizable",
+        "Every task has at least 2 acceptance criteria written as checkboxes",
+        "Plan references the existing tech stack (Express, Prisma, PostgreSQL, Jest)"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Create an implementation plan for a new CLI todo app in Python. This is a greenfield project with no existing code. Spec file: evals/files/todo-cli-spec.md",
+      "expected_output": "An implementation plan at docs/plans/YYYY-MM-DD-todo-cli.md that accounts for starting from scratch, includes project scaffolding as the first task, and breaks the CLI app into buildable tasks with file paths and acceptance criteria.",
+      "files": [
+        "evals/files/todo-cli-spec.md"
+      ],
+      "expectations": [
+        "Dispatches exactly 3 agents (Research, Codebase, Docs) in a single message, not sequentially",
+        "All 3 agent calls use subagent_type Explore",
+        "Plan file is created at docs/plans/ with YYYY-MM-DD prefix and todo-related topic slug",
+        "Plan acknowledges this is a greenfield project with no existing codebase",
+        "First task is project setup/scaffolding (pyproject.toml, directory structure, dependencies)",
+        "Plan contains at least 3 distinct tasks beyond setup (e.g., storage layer, CLI commands, filtering)",
+        "Each task lists exact file paths to create (e.g., src/todo/cli.py, src/todo/storage.py)",
+        "Each task has a Depends on field and setup task is listed as a dependency for subsequent tasks",
+        "Plan includes an Execution Order section that identifies parallelizable tasks",
+        "Every task has at least 2 acceptance criteria written as checkboxes",
+        "Plan references the specified tech stack (Python, click, pytest, JSON storage)"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "Plan the implementation for an order processing system with REST API, database, and background jobs. Spec file: evals/files/api-spec.md",
+      "expected_output": "An implementation plan at docs/plans/YYYY-MM-DD-order-processing.md that handles a multi-component system, correctly models cross-component dependencies, identifies tasks that can run in parallel, and provides acceptance criteria for each task.",
+      "files": [
+        "evals/files/api-spec.md"
+      ],
+      "expectations": [
+        "Dispatches exactly 3 agents (Research, Codebase, Docs) in a single message, not sequentially",
+        "All 3 agent calls use subagent_type Explore",
+        "Plan file is created at docs/plans/ with YYYY-MM-DD prefix and a relevant topic slug",
+        "Plan contains more than 3 tasks covering all three components (API, database, background jobs)",
+        "Database/model tasks are listed as dependencies for API route tasks",
+        "Celery worker tasks depend on both the database models and Redis configuration",
+        "Tasks that touch independent components (e.g., product CRUD vs. Celery beat config) are marked as parallelizable",
+        "Plan includes an Execution Order section with both parallel and sequential groups",
+        "Each task lists exact file paths with Modify or Create labels (e.g., app/models/order.py, app/tasks/email.py)",
+        "Every task has at least 2 acceptance criteria written as checkboxes",
+        "Plan addresses order state transitions (pending, confirmed, shipped, delivered)",
+        "Plan references the specified tech stack (FastAPI, SQLAlchemy, Alembic, Celery, Redis)"
+      ]
+    }
+  ]
+}

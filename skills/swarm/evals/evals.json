@@ -1,0 +1,61 @@
+{
+  "skill_name": "swarm",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "/swarm Build a hello world CLI in Node.js",
+      "expected_output": "Completes all 5 phases: PM brainstorm producing a spec, parallel research planning, parallel worker execution, knowledge extraction, and handoff prompting /ship.",
+      "files": [],
+      "expectations": [
+        "Phase 1 starts by asking clarifying PM questions about the hello world CLI (target users, scope, constraints)",
+        "Phase 1 writes a spec file to docs/specs/ with a filename matching YYYY-MM-DD-*.md pattern",
+        "Phase 1 waits for explicit user confirmation before proceeding to Phase 2",
+        "Phase 2 dispatches 3 research agents in parallel (Research, Codebase, Docs)",
+        "Phase 2 produces an implementation plan in docs/plans/ with tasks, file paths, and dependencies",
+        "Phase 3 dispatches parallel worker agents to execute plan tasks with worktree isolation",
+        "Phase 3 runs tests after each worker batch before proceeding",
+        "Phase 4 dispatches a compound agent that reviews all changes from Phases 2-3",
+        "Phase 4 writes a knowledge file to docs/knowledge/ with extracted patterns and learnings",
+        "Phase 5 prints a final summary including spec path, plan path, files changed, and test status",
+        "Phase 5 prompts the user to run /ship to deliver"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "/swarm",
+      "expected_output": "Detects missing idea argument, asks the user what they want to build, and proceeds through all phases normally once the user provides an idea.",
+      "files": [],
+      "expectations": [
+        "Does not crash or produce an error when no arguments are provided",
+        "Asks the user what they want to build before starting Phase 1 PM questions",
+        "Does not skip any phases after the user provides an idea",
+        "Proceeds into Phase 1 PM brainstorm after receiving the user's idea",
+        "Continues through Phase 2 planning after Phase 1 spec is confirmed",
+        "Follows the same phase sequence (1 through 5) as when an idea is provided upfront"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "/swarm Add dark mode support to the dashboard",
+      "expected_output": "Runs all 5 phases end-to-end with correct phase transitions, parallel agent dispatch, test gating, knowledge extraction, and a complete handoff summary.",
+      "files": [],
+      "expectations": [
+        "Phase 1 asks about target users, scope of dark mode (which components, CSS variables vs themes), and constraints",
+        "Phase 1 proposes MVP scope with tradeoffs and allows user pushback before writing spec",
+        "Phase 2 dispatches Research, Codebase, and Docs agents in parallel in a single message",
+        "Phase 2 plan includes tasks with dependency ordering and marks independent tasks for parallel execution",
+        "Phase 3 executes worker batches respecting dependency order with max 5 parallel workers per batch",
+        "Phase 3 runs the project test suite after each worker batch completes",
+        "Phase 3 would retry a failed worker once with error context before stopping",
+        "Phase 4 extracts knowledge patterns including problems encountered, solutions applied, and prevention tips",
+        "Phase 4 writes knowledge entries with Pattern Name, Problem, Solution, Prevention, and Tags fields",
+        "Phase 5 summary includes the spec path from docs/specs/",
+        "Phase 5 summary includes the plan path from docs/plans/",
+        "Phase 5 summary includes the number of files changed",
+        "Phase 5 summary includes test status (all passing)",
+        "Phase 5 summary includes the knowledge path from docs/knowledge/",
+        "Phase 5 explicitly mentions /ship as the next step for delivery"
+      ]
+    }
+  ]
+}

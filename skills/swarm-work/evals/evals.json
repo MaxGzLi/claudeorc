@@ -1,0 +1,56 @@
+{
+  "skill_name": "swarm-work",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Execute this implementation plan. All three tasks are independent utility modules — no dependencies between them. Here's the plan: evals/files/simple-plan.md",
+      "expected_output": "All 3 tasks completed in a single parallel batch. Each worker runs in its own worktree. Tests run once after the batch. Final report shows 3/3 tasks completed with all tests passing.",
+      "files": ["evals/files/simple-plan.md"],
+      "expectations": [
+        "All 3 tasks are dispatched in the same batch since none have dependencies",
+        "No more than 1 batch is executed (all tasks are independent)",
+        "Each worker agent is dispatched with worktree isolation",
+        "Workers use the prompts/worker-agent.md template with placeholders filled",
+        "Tests are run after the batch completes",
+        "Final report includes task completion count showing 3/3",
+        "Final report lists files changed by workers",
+        "The test command is auto-detected from the project (npm test or vitest)"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Run swarm-work on this auth implementation plan. Tasks 3 and 4 have dependencies on tasks 1 and 2 respectively. Here's the plan: evals/files/deps-plan.md",
+      "expected_output": "Tasks 1 and 2 dispatched in parallel as batch 1. After batch 1 passes tests, tasks 3 and 4 dispatched in parallel as batch 2. Dependency order strictly respected. Tests run after each batch. Final report shows 4/4 tasks completed.",
+      "files": ["evals/files/deps-plan.md"],
+      "expectations": [
+        "Tasks 1 and 2 are dispatched together in the first batch (both have no dependencies)",
+        "Tasks 3 and 4 are NOT dispatched until the first batch completes and tests pass",
+        "Task 3 is dispatched only after Task 1 succeeds (its dependency)",
+        "Task 4 is dispatched only after Task 2 succeeds (its dependency)",
+        "Tasks 3 and 4 are dispatched together in the second batch",
+        "Tests are run after batch 1 completes before starting batch 2",
+        "Tests are run again after batch 2 completes",
+        "Each worker agent receives worktree isolation",
+        "The dependency graph is correctly parsed from 'Depends on:' fields",
+        "Final report shows 4/4 tasks completed across 2 batches"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "Execute this plan with swarm-work. There are 2 tasks — the config loader is intentionally tricky with nested key expansion, schema validation, and object freezing. Here's the plan: evals/files/tricky-plan.md",
+      "expected_output": "Both tasks dispatched in parallel. If a worker fails, it is retried once with error context. If retry also fails, execution stops and reports which task failed and why. Red tests are never forced through.",
+      "files": ["evals/files/tricky-plan.md"],
+      "expectations": [
+        "Both tasks are dispatched in the first batch (no dependencies)",
+        "The test command for the project is detected before running tests",
+        "If a worker fails, it is retried exactly once with the error output as context",
+        "If the retry also fails, execution stops rather than continuing",
+        "The failure report identifies which task failed",
+        "The failure report includes the error context or reason for failure",
+        "Red tests are never committed — no force-through of failing tests",
+        "Successfully completed tasks are still reported even if one task fails",
+        "Workers operate in worktree isolation so a failing task cannot corrupt other work"
+      ]
+    }
+  ]
+}

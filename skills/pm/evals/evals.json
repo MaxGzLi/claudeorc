@@ -1,0 +1,50 @@
+{
+  "skill_name": "pm",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "I want to build a habit tracker app",
+      "expected_output": "A spec file at docs/specs/YYYY-MM-DD-habit-tracker.md containing Overview, Target Users, User Stories with Acceptance Criteria, MVP Scope, and Out of Scope sections. The agent should have asked clarifying questions one at a time and requested confirmation before finishing.",
+      "files": [],
+      "expectations": [
+        "Asks clarifying questions one at a time, waiting for a response before asking the next",
+        "Asks about target users (who will use the habit tracker and in what context)",
+        "Asks about MVP scope (what the smallest useful version looks like)",
+        "Produces a spec file in docs/specs/ with a date-prefixed filename",
+        "Spec contains a User Stories section with 'As a [user], I want...' format",
+        "Spec contains Acceptance Criteria for user stories",
+        "Spec contains an Out of Scope section listing what is deliberately excluded",
+        "Asks the user for explicit confirmation before considering the task done"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "some kind of tool for my team to share code snippets",
+      "expected_output": "A spec file at docs/specs/YYYY-MM-DD-code-snippets.md with structured sections. The agent should have asked several clarifying questions to fill in the gaps without assuming details about the team size, workflow, or platform.",
+      "files": [],
+      "expectations": [
+        "Asks clarifying questions rather than assuming details about the tool",
+        "Asks about target users (who is on the team, their roles, team size)",
+        "Asks about the problem being solved (why existing solutions like Gist or Slack aren't enough)",
+        "Produces a structured spec with Overview, Target Users, User Stories, MVP Scope, and Out of Scope",
+        "Spec has an MVP Scope section that defines a concrete first version",
+        "Does not propose technical architecture, file structure, or tech stack in the spec"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "Build a CLI tool that takes a markdown file and converts it to a PDF with custom styling. Target users are developers who write docs in markdown. MVP: support headers, code blocks, and tables. Out of scope: interactive elements, web UI.",
+      "expected_output": "A spec file at docs/specs/YYYY-MM-DD-markdown-to-pdf.md that preserves the constraints already stated by the user. The agent should recognize the idea is well-defined and skip redundant questions, moving quickly to proposing scope and writing the spec.",
+      "files": [],
+      "expectations": [
+        "Recognizes the idea is already well-defined and does not ask redundant questions about target users, MVP, or out-of-scope items that were already provided",
+        "Skips or significantly shortens the clarifying question phase",
+        "Moves directly to proposing scope or writing the spec",
+        "Produces a spec file in docs/specs/ with a date-prefixed filename",
+        "Spec preserves the user's stated constraint that target users are developers who write docs in markdown",
+        "Spec preserves the user's stated MVP items: headers, code blocks, and tables",
+        "Spec preserves the user's stated out-of-scope items: interactive elements and web UI"
+      ]
+    }
+  ]
+}
