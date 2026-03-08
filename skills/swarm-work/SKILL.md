@@ -33,8 +33,14 @@ Dispatches parallel worker agents in dependency order with worktree isolation. T
           │ all ok      └─────┬──────┘  │
           ▼                   ▼ fail    │
 ┌────────────────────┐  ┌────────────┐  │
-│  Run tests         │  │ STOP       │  │
-└─────────┬──────────┘  └────────────┘  │
+│  Merge worktrees   │  │ STOP       │  │
+│  (--no-ff each)    │  └────────────┘  │
+└─────────┬──────────┘                  │
+          │ conflict → STOP             │
+          ▼                             │
+┌────────────────────┐                  │
+│  Run tests         │                  │
+└─────────┬──────────┘                  │
           ▼                             │
 ┌────────────────────┐  ┌────────────┐  │
 │  Tests pass?       ├─►│ Fix agent  │  │
@@ -59,7 +65,7 @@ Read from `$ARGUMENTS`, or find the most recent `*.md` in `docs/plans/`. Parse e
 
 ### 2. Execute in Batches
 
-Collect ready tasks (max 5 per batch). Read `prompts/worker-agent.md` once.
+Collect ready tasks (max 5 per batch). Read `${CLAUDE_SKILL_DIR}/../../prompts/worker-agent.md` once.
 
 Dispatch ALL batch agents in ONE message (parallel). Each Agent call:
 
@@ -75,8 +81,21 @@ Dispatch ALL batch agents in ONE message (parallel). Each Agent call:
 After all agents return:
 
 1. **Failed worker?** Retry ONCE with error output as context. Second failure → STOP.
-2. **Run tests** (see below). Fail → dispatch fix agent. Fix fails too → STOP.
-3. **Pass** → mark batch done, update dep graph, loop.
+2. **Merge worktree changes** (see 2.5 below).
+3. **Run tests** (see below). Fail → dispatch fix agent. Fix fails too → STOP.
+4. **Pass** → mark batch done, update dep graph, loop.
+
+### 2.5 Merge Worktree Changes
+
+After each batch completes (all workers succeeded or retried) and BEFORE running tests:
+
+1. Collect worktree branch names from each completed worker's result (returned by `EnterWorktree`).
+2. For each branch, sequentially in the main worktree:
+   ```
+   git merge <worktree-branch> --no-ff -m "feat: <task name>"
+   ```
+3. **Merge conflict → STOP.** Report which branches conflict and which files. Do not attempt auto-resolution.
+4. After all branches merged successfully → proceed to tests.
 
 ### 3. Detecting Test Command
 

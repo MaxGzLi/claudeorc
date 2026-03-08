@@ -52,9 +52,9 @@ Send ALL THREE Agent tool calls in a SINGLE message:
 
 | Agent | Prompt Source | subagent_type | Purpose |
 |-------|-------------|---------------|---------|
-| Research Agent | `prompts/research-agent.md` | Explore | Tech stack, build/test, patterns, conventions |
-| Codebase Agent | `prompts/codebase-agent.md` | Explore | Integration points, shared utils, data models |
-| Docs Agent | `prompts/docs-agent.md` | Explore | README, CLAUDE.md, manifests, constraints |
+| Research Agent | `${CLAUDE_SKILL_DIR}/../../prompts/research-agent.md` | Explore | Tech stack, build/test, patterns, conventions |
+| Codebase Agent | `${CLAUDE_SKILL_DIR}/../../prompts/codebase-agent.md` | Explore | Integration points, shared utils, data models |
+| Docs Agent | `${CLAUDE_SKILL_DIR}/../../prompts/docs-agent.md` | Explore | README, CLAUDE.md, manifests, constraints |
 
 Each agent's prompt parameter: read the corresponding prompt template file, then append the spec text as context.
 
@@ -71,8 +71,6 @@ Write to `docs/plans/YYYY-MM-DD-<topic>.md` with this structure:
 
 ```markdown
 # <Title> Implementation Plan
-
-> **For Claude:** REQUIRED SUB-SKILL: Use superpowers:executing-plans to implement this plan task-by-task.
 
 **Goal:** <one sentence>
 **Architecture:** <key design choices>
