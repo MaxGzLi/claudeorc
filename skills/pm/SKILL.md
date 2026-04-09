@@ -1,6 +1,6 @@
 ---
 name: pm
-description: Use when exploring a product idea before building — defines scope, user stories, and acceptance criteria through interactive Q&A
+description: "Use when exploring a product idea, writing a PRD, or defining feature requirements before building — generates a product spec with MVP scope, user stories, and acceptance criteria through interactive Q&A"
 argument-hint: "[your idea in one sentence]"
 ---
 
